@@ -70,9 +70,14 @@
                     </v-chip>
                 </v-card>
 
-                <div class="leleo-left-chart">
-                    <polarchart :style="xs||sm?{'height':'210px'}:{'height':'270px'}"/>
-                </div>
+                <v-card class="ma-5 pa-5 leleo-left-card" variant="tonal" :max-width="xs?270:300" style="text-align: center; min-height: 180px;">
+                    <template v-slot:title>
+                    <span>技能</span>
+                    </template>
+                    <v-chip v-for="item in myskills" density="compact" link class="ma-1" size="small">
+                    {{item}}
+                    </v-chip>
+                </v-card>
 
                 <v-container class="leleo-left-socialIconsContainer">
                     <v-row align="center" justify="center">
@@ -101,7 +106,7 @@
                         </template>
                         <v-btn variant="tonal" class="setbtn" key="1" icon="mdi-key-chain" @click="dialog1 = true" size="31" color="var(--leleo-vcard-color)"></v-btn>
                         <v-btn variant="tonal" class="setbtn" key="2" icon="mdi-information" @click="dialog2 = true" size="31" color="var(--leleo-vcard-color)"></v-btn>
-                        <v-btn variant="tonal" class="setbtn" key="3" icon="$error" size="31" color="var(--leleo-vcard-color)"></v-btn>
+                        <v-btn variant="tonal" class="setbtn" key="3" icon="mdi-shield-key" @click="admin_open = true" size="31" color="var(--leleo-vcard-color)"></v-btn>
                         </v-speed-dial>
                     </v-col>
                     </v-row>
@@ -109,8 +114,12 @@
             </v-col>
 
             <v-col cols="12" md="8" lg="9" style="height: 100vh;" :style="xs||sm ?{}:{'overflow': 'auto'}">
-                <homeright :configdata=configdata :formattedTime=formattedTime 
-                :formattedDate=formattedDate :projectcards=projectcards></homeright>
+                <homeright :configdata=configdata :formattedTime=formattedTime
+                :formattedDate=formattedDate :projectcards=projectcards
+                @open-photowall="openPhotowall"
+                @open-guestbook="guestbook_open = true"
+                @open-experience="experience_open = true"
+                @open-portfolio="portfolio_open = true"></homeright>
             </v-col>
         </v-row>
     </div>
@@ -252,11 +261,193 @@
           </div>
         </v-card>
     </v-dialog>
+
+    <!-- 照片墙弹窗 -->
+    <v-dialog
+      v-model="photowall_open"
+      width="95%"
+      max-width="1400"
+      @keydown.esc="closePhotowall"
+    >
+      <v-card elevation="3" style="backdrop-filter: blur(10px); height: 85vh; display: flex; flex-direction: column;">
+        <v-card-title class="d-flex justify-space-between align-center">
+          <span>📷 照片墙</span>
+          <v-btn icon="mdi-close" variant="text" @click="closePhotowall"></v-btn>
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text style="overflow-y: auto; flex: 1; padding: 16px;">
+          <v-row>
+            <v-col
+              v-for="(img, index) in activePhotowallImages"
+              :key="index"
+              cols="3" sm="2" md="2" lg="2"
+              class="pa-1"
+            >
+              <v-img
+                :src="img"
+                aspect-ratio="1"
+                cover
+                rounded="lg"
+                style="cursor: pointer; transition: transform 0.2s;"
+                class="photo-item"
+                @click="openLightbox(img)"
+              >
+                <template v-slot:placeholder>
+                  <v-row align="center" justify="center" class="fill-height">
+                    <v-progress-circular indeterminate color="grey"></v-progress-circular>
+                  </v-row>
+                </template>
+              </v-img>
+            </v-col>
+          </v-row>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+
+    <!-- 留言板弹窗 -->
+    <v-dialog
+      v-model="guestbook_open"
+      width="700"
+      @keydown.esc="guestbook_open = false"
+    >
+      <v-card elevation="3" style="backdrop-filter: blur(10px);">
+        <v-card-title class="d-flex justify-space-between align-center">
+          <span>📬 留言板</span>
+          <v-btn icon="mdi-close" variant="text" @click="guestbook_open = false"></v-btn>
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text class="pa-4">
+          <Guestbook />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+
+    <!-- 个人经历弹窗 -->
+    <v-dialog
+      v-model="experience_open"
+      width="700"
+      @keydown.esc="experience_open = false"
+    >
+      <v-card elevation="3" style="backdrop-filter: blur(10px);">
+        <v-card-title class="d-flex justify-space-between align-center">
+          <span>📋 个人经历</span>
+          <v-btn icon="mdi-close" variant="text" @click="experience_open = false"></v-btn>
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text class="pa-4">
+          <Experience />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+
+    <!-- 作品集弹窗 -->
+    <v-dialog
+      v-model="portfolio_open"
+      width="700"
+      @keydown.esc="portfolio_open = false"
+    >
+      <v-card elevation="3" style="backdrop-filter: blur(10px);">
+        <v-card-title class="d-flex justify-space-between align-center">
+          <span>🎨 作品集</span>
+          <v-btn icon="mdi-close" variant="text" @click="portfolio_open = false"></v-btn>
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text class="pa-4">
+          <Portfolio :files="portfolioFiles" />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+
+    <!-- 后台管理弹窗 -->
+    <v-dialog
+      v-model="admin_open"
+      width="700"
+      @keydown.esc="admin_open = false"
+    >
+      <v-card elevation="3" style="backdrop-filter: blur(10px);">
+        <v-card-title class="d-flex justify-space-between align-center">
+          <span>⚙️ 后台管理</span>
+          <v-btn icon="mdi-close" variant="text" @click="admin_open = false"></v-btn>
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text class="pa-4">
+          <AdminPanel @config-updated="onConfigUpdated" />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+
   </v-app>
+
+  <!-- 图片放大 Lightbox - Teleport到body，确保在所有dialog之上 -->
+  <Teleport to="body">
+    <div v-if="lightbox_open" class="lightbox-overlay" @click="closeLightbox">
+      <div class="lightbox-content" @click.stop>
+        <button class="lightbox-close" @click="closeLightbox">✕</button>
+        <img :src="lightboxImage" class="lightbox-img" />
+      </div>
+    </div>
+  </Teleport>
 </template>
 
 <script src="./app.js"></script>
 <style scoped>
   @import url(/css/app.less);
   @import url(/css/mobile.less);
+
+.photo-item:hover {
+  transform: scale(1.04) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 95vw;
+  max-height: 95vh;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.lightbox-img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
 </style>

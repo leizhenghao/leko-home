@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+
 @font-face {
     font-family: "myfont";
     src: url("../fonts/faken.ttf");
@@ -47,4 +49,10 @@ body {
 }
 .v-card-item{
     padding: 0.2rem 1rem!important;
+}
+
+.leleo-left-welcome {
+    font-family: 'Ma Shan Zheng', 'STXingkai', '华文行楷', cursive;
+    font-style: italic;
+    letter-spacing: 3px;
 }

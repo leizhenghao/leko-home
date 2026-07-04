@@ -1,7 +1,18 @@
 {
-  "name": "homepage",
-  "compatibility_date": "2025-10-10",
-  "assets": {
-    "directory": "./dist"
-  }
+	"name": "homepage",
+	"main": "worker/index.js",
+	"compatibility_date": "2025-10-10",
+	"assets": {
+		"directory": "./dist"
+	},
+	// KV 命名空间绑定 — 部署前请先创建 KV：
+	//   wrangler kv:namespace create "GUESTBOOK_KV"
+	// 然后将返回的 id 填入下面：
+	"kv_namespaces": [
+		{
+			"binding": "GUESTBOOK_KV",
+			"id": "8929abe3c7ab411d8856a31c7fd6612c",
+			"remote": true
+		}
+	]
 }

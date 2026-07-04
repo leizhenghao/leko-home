@@ -4,7 +4,10 @@ import tab1 from './components/tabs/tab1.vue';
 import tab2 from './components/tabs/tab2.vue';
 import tab3 from './components/tabs/tab3.vue';
 import loader from './components/loader.vue';
-import polarchart from './components/polarchart.vue';
+import Guestbook from './components/Guestbook.vue';
+import Portfolio from './components/Portfolio.vue';
+import Experience from './components/Experience.vue';
+import AdminPanel from './components/AdminPanel.vue';
 import config from './config.js';
 import { getCookie } from './utils/cookieUtils.js';
 import { setMeta,getFormattedTime,getFormattedDate,dataConsole } from './utils/common.js';
@@ -12,7 +15,7 @@ import { useDisplay } from 'vuetify'
 
 export default {
   components: {
-    tab1,tab2,tab3,loader,homeright,typewriter,polarchart
+    tab1,tab2,tab3,loader,homeright,typewriter,Guestbook,Portfolio,Experience,AdminPanel
   },
   setup() {
     const { xs,sm,md } = useDisplay();
@@ -28,6 +31,7 @@ export default {
       dialog1: false,
       dialog2: false,
       personalizedtags: null,
+      myskills: null,
       videosrc: '',
       ismusicplayer: false,
       isPlaying:false,
@@ -38,6 +42,16 @@ export default {
       lyrics:{},
       socialPlatformIcons: null,
       isExpanded: false,
+      photowall_open: false,
+      lightbox_open: false,
+      lightboxImage: null,
+      guestbook_open: false,
+      experience_open: false,
+      portfolio_open: false,
+      portfolioFiles: [],
+      admin_open: false,
+      photowallData: {},
+      activePhotowallImages: [],
       stackicons:[
         {icon:"mdi-vuejs",color:"green", model: false,tip: 'vue'},
         {icon:"mdi-language-javascript",color:"#CAD300", model: false,tip: 'javascript'},
@@ -76,6 +90,10 @@ export default {
     }
     this.projectcards = this.configdata.projectcards;this.socialPlatformIcons = this.configdata.socialPlatformIcons;
     this.personalizedtags = this.configdata.tags;
+    this.myskills = this.configdata.skills;
+    this.photowallData = this.configdata.photowallData;
+    this.portfolioFiles = this.configdata.portfolioFiles || [];
+    this.loadDynamicConfig(); // 从 KV 加载动态配置
     this.isloading = true;
     let imageurl = "";
     this.dataConsole();
@@ -273,10 +291,18 @@ export default {
         }
         this.musicinfo = await response.json();
         this.musicinfoLoading = false;
+        // 自动播放
+        this.$nextTick(() => {
+          this.audioPlayer.play().then(() => {
+            this.isPlaying = true;
+          }).catch(() => {
+            // 浏览器可能阻止自动播放，静默处理
+          });
+        });
       } catch (error) {
         console.error('请求失败:', error);
       }
-      
+
     },
     musicplayershow(val) {
         this.ismusicplayer = val;
@@ -334,6 +360,79 @@ export default {
     },
     collapseSwitch() {
       this.isExpanded = false;
+    },
+    openPhotowall(key) {
+      this.activePhotowallImages = this.photowallData[key] || [];
+      this.photowall_open = true;
+    },
+    closePhotowall() {
+      this.photowall_open = false;
+      this.lightbox_open = false;
+      this.lightboxImage = null;
+    },
+    openLightbox(img) {
+      this.lightboxImage = img;
+      this.lightbox_open = true;
+    },
+    closeLightbox() {
+      this.lightbox_open = false;
+      this.lightboxImage = null;
+    },
+
+    // 从 Worker KV 加载动态配置
+    async loadDynamicConfig() {
+      try {
+        const API_BASE = import.meta.env.VITE_API_BASE || '';
+        const r = await fetch(`${API_BASE}/api/config`);
+        if (!r.ok) return;
+        const dyn = await r.json();
+        if (!dyn || !Object.keys(dyn).length) return;
+        this.applyDynamicConfig(dyn);
+      } catch (e) {
+        console.log('动态配置不可用，使用默认配置');
+      }
+    },
+
+    // 应用动态配置到页面
+    applyDynamicConfig(dyn) {
+      if (dyn.avatar) this.configdata.avatar = dyn.avatar;
+      if (dyn.welcometitle) this.configdata.welcometitle = dyn.welcometitle;
+      if (dyn.themecolor) this.configdata.color.themecolor = dyn.themecolor;
+      if (dyn.welcometitlecolor) this.configdata.color.welcometitlecolor = dyn.welcometitlecolor;
+      if (dyn.brightness != null) this.configdata.brightness = dyn.brightness;
+      if (dyn.blur != null) this.configdata.blur = dyn.blur;
+      if (dyn.tags) {
+        this.configdata.tags = dyn.tags;
+        this.personalizedtags = dyn.tags;
+      }
+      if (dyn.skills) {
+        this.configdata.skills = dyn.skills;
+        this.myskills = dyn.skills;
+      }
+      if (dyn.projectcards) {
+        // 合并项目卡片，保留 type/photowallKey 等静态字段
+        dyn.projectcards.forEach((dynCard, i) => {
+          if (this.configdata.projectcards[i]) {
+            this.configdata.projectcards[i].img = dynCard.img || this.configdata.projectcards[i].img;
+            this.configdata.projectcards[i].title = dynCard.title || this.configdata.projectcards[i].title;
+            this.configdata.projectcards[i].subtitle = dynCard.subtitle || this.configdata.projectcards[i].subtitle;
+            this.configdata.projectcards[i].text = dynCard.text || this.configdata.projectcards[i].text;
+            this.configdata.projectcards[i].go = dynCard.go || this.configdata.projectcards[i].go;
+          }
+        });
+        this.projectcards = this.configdata.projectcards;
+      }
+
+      // 应用全局样式
+      const root = document.documentElement;
+      if (dyn.themecolor) root.style.setProperty('--leleo-vcard-color', dyn.themecolor);
+      if (dyn.welcometitlecolor) root.style.setProperty('--leleo-welcomtitle-color', dyn.welcometitlecolor);
+      if (dyn.brightness != null) root.style.setProperty('--leleo-brightness', `${dyn.brightness}%`);
+      if (dyn.blur != null) root.style.setProperty('--leleo-blur', `${dyn.blur}px`);
+    },
+
+    onConfigUpdated(config) {
+      this.applyDynamicConfig(config);
     },
   }
 };

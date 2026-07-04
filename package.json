@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
+    "@netlify/blobs": "^10.7.9",
     "chart.js": "^4.4.7",
     "less": "^4.2.0",
     "typeit": "^8.8.7",

@@ -7,8 +7,8 @@ const config = {
 		icon: '/favicon.ico'   //网页图标，支持外链
 	},
 
-	avatar: "/img/avatar.jpg", // 头像
-	welcometitle: "Hi, I'm Leleo", // 标题
+	avatar: "/img/myavatar.png", // 头像
+	welcometitle: "Hi, I'm 雷正豪", // 标题
 
 	// 颜色配置
 	color: {
@@ -29,27 +29,24 @@ const config = {
 		"pc": {   //pc端
 			"type": "pic",   //"pic":静态壁纸;"video":动态壁纸
 			"datainfo": {
-				"title": "海洋女孩",
-				"preview": "/img/wallpaper/static/海洋女孩/image-pre.webp",
-				"url": "/img/wallpaper/static/海洋女孩/image.png",     //当然，也可填写网络地址或壁纸api，如随机PC壁纸api："url":"https://t.mwm.moe/pc"
+				"title": "我的背景",
+				"preview": "/img/bg.png",
+				"url": "/img/bg.png",     //当然，也可填写网络地址或壁纸api，如随机PC壁纸api："url":"https://t.mwm.moe/pc"
 			},
 		},
 		"mobile": {   //移动端
 			"type": "pic",
 			"datainfo": {
-				"title": "0001",
-				"preview": "/img/wallpaper/static-mobile/0001/image-pre.webp",
-				"url": "/img/wallpaper/static-mobile/0001/image.png"  //同理，随机移动端壁纸："url":"https://t.mwm.moe/mp"
+				"title": "我的背景",
+				"preview": "/img/bg.png",
+				"url": "/img/bg.png"  //同理，随机移动端壁纸："url":"https://t.mwm.moe/mp"
 			}
 		}
 
 	},
 
-	//极坐标图数据
-	polarChart: {
-		skills: ['Vue.js', 'React', 'JavaScript', 'Node', 'Java', 'Python', 'linux', 'Docker', 'MySQL', 'MongoDB', 'AWS'],
-		skillPoints: [85, 78, 88, 90, 80, 78, 85, 65, 82, 78, 70],
-	},
+	//个人技能标签
+	skills: ['3D建模', 'Blender', '跆拳道', '格斗', '健身', '音乐', '计算机', 'Python', 'DOTA2', '游戏'],
 
 	//社交按钮
 	socialPlatformIcons: [
@@ -73,7 +70,7 @@ const config = {
 	musicPlayer: {
 		server: 'netease',  //服务提供商 --网易云音乐
 		type: 'playlist',   //歌单类型
-		id: '2028178887'  //歌单id ---> music.163.com/#/playlist?id=2028178887
+		id: '17964249450'  //歌单id ---> music.163.com/#/playlist?id=17964249450
 	},
 
 	//壁纸数据 -----可以将壁纸文件上传到图床获取网络直链。若想调用api，请前往脚本自行修改逻辑
@@ -90,6 +87,7 @@ const config = {
 			{ "title": "jgnIKMpd", "preview": "https://s21.ax1x.com/2025/07/23/pVGldaQ.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGldaQ.jpg" },
 			{ "title": "mgqyySeh", "preview": "https://s21.ax1x.com/2025/07/23/pVGl82t.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGl82t.jpg" },
 			{ "title": "dSXZfZp", "preview": "https://s21.ax1x.com/2025/07/23/pVGlaVg.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGlaVg.jpg" },
+			{ "title": "我的背景", "preview": "/img/bg.png", "url": "/img/bg.png" },
 		],
 		picMobile: [
 			{ "title": "0001", "preview": "/img/wallpaper/static-mobile/0001/image-pre.webp", "url": "/img/wallpaper/static-mobile/0001/image.png" },
@@ -136,16 +134,37 @@ const config = {
 		],
 	},
 
+	//照片墙数据（每个key对应一组图片）
+	photowallData: {
+		project1: [
+			"/img/project1/写真1.jpg",
+			"/img/project1/写真2.jpg",
+			"/img/project1/写真3.jpg",
+			"/img/project1/微信图片_20260623223933_333_22.jpg",
+			"/img/project1/微信图片_20260623223934_334_22.jpg",
+			"/img/project1/微信图片_20260623223936_335_22.jpg",
+			"/img/project1/微信图片_20260623223949_338_22.jpg",
+			"/img/project1/微信图片_20260623223938_336_22.jpg",
+			"/img/project1/微信图片_20260624172931_341_22.jpg",
+			"/img/project1/微信图片_20260624172932_342_22.jpg",
+			"/img/project1/微信图片_20260624172934_343_22.jpg",
+		],
+	},
+
 	//项目卡片 其中 字段"show"控制初始卡片的text是否展开
 	projectcards: [
-		{ go: "🚀 前往", img: "/img/sunshine.jpg", title: "Project 1", subtitle: "1,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
-		{ go: "🗂️ 前往", img: "/img/sunshine.jpg", title: "Project 2", subtitle: "2,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
-		{ go: "📝 前往", img: "/img/sunshine.jpg", title: "Project 3", subtitle: "3,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
-		{ go: "👍 前往", img: "/img/sunshine.jpg", title: "Project 4", subtitle: "4,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
-		{ go: "🗃 前往", img: "/img/sunshine.jpg", title: "Project 5", subtitle: "5,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
-		{ go: "🎨 前往", img: "/img/sunshine.jpg", title: "Project 6", subtitle: "6,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
-		{ go: "💍 前往", img: "/img/sunshine.jpg", title: "Project 7", subtitle: "7,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
-		{ go: "🔍 前往", img: "/img/sunshine.jpg", title: "Project 8", subtitle: "8,000 miles of wonder", text: "If you see this line, I've managed to get your attention.", url: "https://leleo.top", show: false },
+		{ go: "🖼️ 查看", img: "/img/project1.jpg", title: "照片墙", subtitle: "写真 · 生活 · 健身", text: "记录我的写真照片、生活瞬间和运动健身日常", type: "photowall", photowallKey: "project1", show: false },
+		{ go: "📋 前往", img: "/img/project2.png", title: "个人经历", subtitle: "教育 · 工作 · 成长", text: "我的学习和职业经历，每一步都算数", type: "experience", url: "", show: false },
+		{ go: "🎨 前往", img: "/img/project3.png", title: "作品集", subtitle: "3D建模 · 设计 · 开发", text: "Blender 建模作品和设计项目展示", type: "portfolio", url: "", show: false },
+		{ go: "💬 前往", img: "/img/project4.jpg", title: "留言板", subtitle: "想说的话", text: "欢迎留下你的足迹和想对我说的话", type: "guestbook", url: "", show: false },
+	],
+
+	// 作品集文件（放在 public/product/ 目录下）
+	portfolioFiles: [
+		{ name: "恐龙.stl", size: "881 KB", type: "stl", icon: "mdi-cube-outline", desc: "3D 恐龙模型" },
+		{ name: "doro.stl", size: "47.7 MB", type: "stl", icon: "mdi-cube-outline", desc: "Doro 3D 模型" },
+		{ name: "实验室.png", size: "3.6 MB", type: "image", icon: "mdi-image-outline", desc: "实验室渲染图" },
+		{ name: "雷正豪简历.docx", size: "5.7 MB", type: "doc", icon: "mdi-file-document-outline", desc: "个人简历" },
 	],
 
 	statement: ["备案号：XXICP备123456789号", "Copyright © 2025 Leleo"],
